@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>Activity 5 | Store Analytics</title>
+    <link rel="stylesheet" href="/dashboard.css" />
+    <script src="/dashboard.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="main-content">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">OVERVIEW</p>
+            <h1>Store dashboard</h1>
+            <p class="subtitle">A clear view of your products and sales performance.</p>
+          </div>
+          <button id="refresh-button" class="refresh-button" type="button">
+            <span aria-hidden="true">↻</span> Refresh data
+          </button>
+        </header>
+
+        <section id="dashboard-state" class="state-message" aria-live="polite">
+          Loading your store data…
+        </section>
+
+        <div id="dashboard-content" hidden>
+          <section class="summary-grid" aria-label="Store summary">
+            <article class="summary-card">
+              <div class="summary-top"><span class="summary-icon revenue-icon">↗</span><span class="summary-label">Total revenue</span></div>
+              <strong id="metric-revenue" class="summary-value">—</strong>
+              <span class="summary-note">Across all recorded orders</span>
+            </article>
+            <article class="summary-card">
+              <div class="summary-top"><span class="summary-icon orders-icon">▤</span><span class="summary-label">Orders</span></div>
+              <strong id="metric-orders" class="summary-value">—</strong>
+              <span class="summary-note">All-time order count</span>
+            </article>
+            <article class="summary-card">
+              <div class="summary-top"><span class="summary-icon products-icon">▦</span><span class="summary-label">Products</span></div>
+              <strong id="metric-products" class="summary-value">—</strong>
+              <span class="summary-note">Products in your catalog</span>
+            </article>
+            <article class="summary-card">
+              <div class="summary-top"><span class="summary-icon customers-icon">◎</span><span class="summary-label">Customers</span></div>
+              <strong id="metric-customers" class="summary-value">—</strong>
+              <span class="summary-note">Registered customer accounts</span>
+            </article>
+          </section>
+
+          <section class="charts-grid">
+            <article class="panel sales-panel">
+              <div class="panel-heading">
+                <div><h2>Sales overview</h2><p>Revenue over the last six months</p></div>
+                <span class="chart-badge">6 months</span>
+              </div>
+              <div id="sales-chart" class="chart-area"></div>
+            </article>
+
+            <article class="panel category-panel">
+              <div class="panel-heading">
+                <div><h2>Revenue by category</h2><p>Category share of sales</p></div>
+              </div>
+              <div class="category-content">
+                <div id="category-chart" class="donut-area"></div>
+                <div id="category-legend" class="category-legend"></div>
+              </div>
+            </article>
+
+            <article class="panel products-panel">
+              <div class="panel-heading">
+                <div><h2>Top-selling products</h2><p>Ranked by sales revenue</p></div>
+              </div>
+              <div id="products-chart" class="products-chart"></div>
+            </article>
+          </section>
+          <footer class="page-footer">Metrics are calculated from the store database.</footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

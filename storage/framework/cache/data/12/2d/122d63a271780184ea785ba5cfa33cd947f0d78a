@@ -1,0 +1,1 @@
+1796393459a:2:{s:6:"engine";s:6:"sqlite";s:6:"tables";a:1:{s:10:"migrations";a:3:{s:2:"id";s:7:"integer";s:9:"migration";s:7:"varchar";s:5:"batch";s:7:"integer";}}}

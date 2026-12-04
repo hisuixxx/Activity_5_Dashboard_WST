@@ -1,0 +1,107 @@
+:root {
+  color-scheme: light;
+  --ink: #172033;
+  --muted: #78839a;
+  --line: #e9edf4;
+  --blue: #5273e8;
+  --blue-light: #edf1ff;
+  --surface: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f5f7fb;
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+button, a { font: inherit; }
+
+.app-shell { min-height: 100vh; }
+
+.main-content { max-width: 1540px; margin: 0 auto; padding: 38px 44px 26px; }
+.page-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 27px; }
+.eyebrow { margin: 0 0 8px; color: #7d8ba5; font-size: 10px; font-weight: 750; letter-spacing: 1.4px; }
+h1 { margin: 0; font-size: clamp(24px, 3vw, 31px); font-weight: 720; letter-spacing: -1px; }
+.subtitle { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.refresh-button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #dfe5ef; border-radius: 9px; background: #fff; color: #46536b; font-size: 12px; font-weight: 650; cursor: pointer; }
+.refresh-button:hover { border-color: #b7c4e6; color: #385ac9; }
+.refresh-button:disabled { opacity: .6; cursor: wait; }
+.refresh-button span { font-size: 17px; line-height: 12px; }
+
+.summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+.summary-card, .panel { border: 1px solid var(--line); border-radius: 13px; background: var(--surface); box-shadow: 0 3px 12px rgba(27, 44, 80, .025); }
+.summary-card { min-height: 143px; padding: 19px 19px 17px; }
+.summary-top { display: flex; align-items: center; gap: 10px; }
+.summary-icon { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 9px; font-size: 15px; font-weight: 700; }
+.revenue-icon { background: #e8f7f0; color: #2b9c6d; }
+.orders-icon { background: #edf1ff; color: #526fe4; }
+.products-icon { background: #fff4e7; color: #e29b38; }
+.customers-icon { background: #f4edff; color: #9462d2; }
+.summary-label { color: #69758c; font-size: 12px; font-weight: 620; }
+.summary-value { display: block; margin-top: 14px; font-size: 25px; font-weight: 720; letter-spacing: -.7px; }
+.summary-note { display: block; margin-top: 5px; color: #929caf; font-size: 10px; }
+
+.charts-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr); gap: 18px; }
+.panel { min-width: 0; padding: 20px; }
+.sales-panel { min-height: 333px; }
+.category-panel { min-height: 333px; }
+.products-panel { grid-column: 1 / -1; }
+.panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.panel-heading h2 { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: -.2px; }
+.panel-heading p { margin: 6px 0 0; color: #929caf; font-size: 10px; }
+.chart-badge { padding: 6px 9px; border-radius: 7px; background: #f5f7fb; color: #78839a; font-size: 10px; }
+.chart-area { height: 235px; margin-top: 15px; }
+.chart-area svg { width: 100%; height: 100%; overflow: visible; }
+.grid-line { stroke: #edf0f5; stroke-width: 1; }
+.axis-label { fill: #9aa4b5; font-size: 10px; }
+.area-fill { fill: url(#sales-gradient); }
+.area-line { fill: none; stroke: #5877e8; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.area-point { fill: white; stroke: #5877e8; stroke-width: 3; }
+.chart-empty { display: grid; height: 100%; place-items: center; color: #929caf; font-size: 12px; }
+.category-content { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 247px; }
+.donut-area { flex: 0 0 150px; height: 150px; }
+.donut-area svg { width: 100%; height: 100%; }
+.donut-total { fill: #202a3d; font-size: 18px; font-weight: 700; text-anchor: middle; }
+.donut-caption { fill: #8d98aa; font-size: 9px; text-anchor: middle; }
+.category-legend { display: grid; gap: 11px; min-width: 0; }
+.legend-item { display: grid; grid-template-columns: 8px minmax(70px, 1fr) auto; align-items: center; gap: 7px; color: #748097; font-size: 10px; }
+.legend-dot { width: 7px; height: 7px; border-radius: 3px; }
+.legend-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.legend-value { color: #39445a; font-weight: 650; }
+.products-chart { display: grid; gap: 15px; margin-top: 20px; }
+.product-row { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(100px, 2.8fr) 85px; align-items: center; gap: 14px; }
+.product-name { overflow: hidden; color: #657187; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.bar-track { height: 9px; overflow: hidden; border-radius: 10px; background: #f0f2f7; }
+.bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #5977e8, #8ca0f4); }
+.product-value { color: #39445a; font-size: 10px; font-weight: 650; text-align: right; }
+.state-message { margin: 32px 0; padding: 18px 20px; border: 1px solid #e8edf5; border-radius: 10px; background: #fff; color: #6d7890; font-size: 13px; }
+.state-message.error { border-color: #f3d9d9; background: #fff9f9; color: #a63d3d; }
+.state-message.error small { display: block; margin-top: 7px; color: #9b7373; }
+.page-footer { padding: 18px 0 0; color: #9aa4b5; font-size: 10px; }
+
+@media (max-width: 1100px) {
+  .main-content { padding-right: 26px; padding-left: 26px; }
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .charts-grid { grid-template-columns: minmax(0, 1fr); }
+  .products-panel { grid-column: auto; }
+}
+
+@media (max-width: 680px) {
+  .main-content { padding: 26px 16px; }
+  .page-header { align-items: flex-start; }
+  .subtitle { max-width: 250px; line-height: 1.5; }
+  .refresh-button { flex: 0 0 auto; padding: 9px; font-size: 0; }
+  .refresh-button span { font-size: 19px; }
+  .summary-grid { gap: 10px; }
+  .summary-card { min-height: 129px; padding: 14px; }
+  .summary-value { font-size: 21px; }
+  .panel { padding: 16px; }
+  .category-content { flex-direction: column; padding: 12px 0; }
+  .category-legend { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product-row { grid-template-columns: minmax(85px, 1fr) minmax(55px, 1.4fr) 66px; gap: 8px; }
+}
